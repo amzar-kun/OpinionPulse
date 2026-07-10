@@ -1,8 +1,8 @@
 # OpinionPulse
 
-Sentence-level polarity detection using BERT for course reviews.
+Sentiment Analysis for Feedback or Reviews from any online courses.
 
-Web prototype based on the FYP report by **Muhammad Amzar 'Ayisy bin Mat Fauzi** (UPSI): analyze single review text or batch CSV uploads into **Positive / Neutral / Negative**, with word cloud and sentiment distribution charts.
+Sentence-level polarity detection using BERT for course reviews. Web prototype based on the FYP report by **Muhammad Amzar 'Ayisy bin Mat Fauzi** (UPSI): analyze single review text or batch CSV uploads into **Positive / Neutral / Negative**, with word cloud and sentiment distribution charts.
 
 ## Features
 
