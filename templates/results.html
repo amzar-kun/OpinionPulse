@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}CSV Results — OpinionPulse{% endblock %}
+
+{% block content %}
+<section class="results-header">
+  <p class="eyebrow">CSV analysis complete</p>
+  <h1>Results for {{ filename }}</h1>
+  <p class="lede">
+    Analyzed <strong>{{ total }}</strong> reviews from column <code>{{ text_column }}</code>
+    {% if truncated %}(limited to first {{ max_rows }} rows){% endif %}.
+  </p>
+</section>
+
+<section class="stats-grid">
+  <div class="stat positive">
+    <span class="stat-value">{{ counts.Positive }}</span>
+    <span class="stat-label">Positive</span>
+    <span class="stat-pct">{{ percentages.Positive }}%</span>
+  </div>
+  <div class="stat neutral">
+    <span class="stat-value">{{ counts.Neutral }}</span>
+    <span class="stat-label">Neutral</span>
+    <span class="stat-pct">{{ percentages.Neutral }}%</span>
+  </div>
+  <div class="stat negative">
+    <span class="stat-value">{{ counts.Negative }}</span>
+    <span class="stat-label">Negative</span>
+    <span class="stat-pct">{{ percentages.Negative }}%</span>
+  </div>
+</section>
+
+<section class="viz-grid">
+  <article class="viz-card">
+    <h2>Word Cloud</h2>
+    {% if wordcloud_b64 %}
+      <img src="data:image/png;base64,{{ wordcloud_b64 }}" alt="Word cloud of review terms" />
+    {% else %}
+      <p class="muted">Not enough words to build a word cloud.</p>
+    {% endif %}
+  </article>
+  <article class="viz-card">
+    <h2>Sentiment Distribution</h2>
+    <img src="data:image/png;base64,{{ chart_b64 }}" alt="Bar chart of sentiment distribution" />
+  </article>
+</section>
+
+<section class="table-section">
+  <h2>Result view</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Text</th>
+          <th>Sentiment</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td class="text-cell">{{ row.text }}</td>
+          <td><span class="badge badge-{{ row.label|lower }}">{{ row.label }}</span></td>
+          <td>{{ '%.1f'|format(row.score) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">Model: {{ model_name }}</p>
+  <div class="form-actions">
+    <a class="btn btn-primary" href="{{ url_for('analyze_page') }}">Analyze another CSV</a>
+    <a class="btn btn-ghost" href="{{ url_for('home') }}">Home</a>
+  </div>
+</section>
+{% endblock %}

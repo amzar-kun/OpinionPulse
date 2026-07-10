@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\amzarmf\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "terminal.integrated.env.windows": {
+    "Path": "C:\\Users\\amzarmf\\AppData\\Local\\Programs\\Python\\Python311;C:\\Users\\amzarmf\\AppData\\Local\\Programs\\Python\\Python311\\Scripts;${env:Path}"
+  }
+}

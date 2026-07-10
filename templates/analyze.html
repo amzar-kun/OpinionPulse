@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Analyze CSV — OpinionPulse{% endblock %}
+
+{% block content %}
+<section class="hero-panel narrow">
+  <div class="hero-copy">
+    <p class="eyebrow">Batch analysis</p>
+    <h1>Analyze CSV</h1>
+    <p class="lede">
+      Upload a CSV of course reviews. OpinionPulse will classify each row and
+      generate a word cloud plus a Positive / Neutral / Negative distribution chart.
+    </p>
+  </div>
+
+  <form
+    class="upload-form"
+    action="{{ url_for('analyze_csv') }}"
+    method="post"
+    enctype="multipart/form-data"
+    id="csv-form"
+  >
+    <label class="dropzone" id="dropzone" for="file">
+      <input type="file" id="file" name="file" accept=".csv,text/csv" required />
+      <span class="dropzone-title">Drag &amp; drop your CSV here</span>
+      <span class="dropzone-sub">or click to browse · .csv only · up to {{ 500 }} rows processed</span>
+      <span class="dropzone-file" id="file-name"></span>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="upload-btn">Upload &amp; Analyze</button>
+      <a class="btn btn-ghost" href="{{ url_for('home') }}">Back to text analysis</a>
+    </div>
+  </form>
+
+  <div class="hint-box">
+    <h2>CSV tips</h2>
+    <ul>
+      <li>Include a column named <code>review</code>, <code>text</code>, <code>comment</code>, or <code>feedback</code>.</li>
+      <li>If no preferred name is found, the first text column is used.</li>
+      <li>A sample file is available in <code>sample_data/sample_reviews.csv</code>.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

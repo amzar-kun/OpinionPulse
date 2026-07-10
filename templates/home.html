@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}OpinionPulse — Sentiment Analysis{% endblock %}
+
+{% block content %}
+<section class="hero-panel">
+  <div class="hero-copy">
+    <p class="eyebrow">Course review polarity detection</p>
+    <h1>Analyze a review sentence</h1>
+    <p class="lede">
+      Enter any course review text. OpinionPulse classifies it as
+      <strong>Positive</strong>, <strong>Neutral</strong>, or <strong>Negative</strong>
+      using a BERT-based model.
+    </p>
+  </div>
+
+  <form class="analyze-form" action="{{ url_for('analyze_text') }}" method="post">
+    <label class="sr-only" for="text">Review text</label>
+    <textarea
+      id="text"
+      name="text"
+      rows="5"
+      maxlength="2000"
+      placeholder="e.g. This course explained algorithms clearly and the assignments were practical."
+      required
+    ></textarea>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" {% if model_ready is defined and model_ready == false %}{% endif %}>
+        Analyze Sentiment
+      </button>
+      <a class="btn btn-ghost" href="{{ url_for('analyze_page') }}">Analyze CSV instead</a>
+    </div>
+  </form>
+</section>
+
+<section class="info-strip">
+  <article>
+    <h2>Welcome</h2>
+    <p>
+      OpinionPulse helps students seeking open online courses understand review
+      sentiment quickly — without reading every comment manually.
+    </p>
+  </article>
+  <article>
+    <h2>CSV batch analysis</h2>
+    <p>
+      Upload a CSV with a text column such as <code>review</code>, <code>comment</code>,
+      or <code>feedback</code>. You will get a result list, word cloud, and sentiment distribution chart.
+    </p>
+  </article>
+  <article>
+    <h2>How it works</h2>
+    <p>
+      Text is processed with a Hugging Face BERT/RoBERTa sentiment model fine-tuned
+      for sentence-level polarity (Positive / Neutral / Negative).
+    </p>
+  </article>
+</section>
+{% endblock %}

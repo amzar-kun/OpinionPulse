@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Result — OpinionPulse{% endblock %}
+
+{% block content %}
+<section class="result-panel">
+  <p class="eyebrow">Sentiment analysis result</p>
+  <h1>Single-text polarity</h1>
+
+  <blockquote class="review-quote">{{ text }}</blockquote>
+
+  <div class="polarity-card polarity-{{ label|lower }}">
+    <span class="polarity-label">{{ label }}</span>
+    <span class="polarity-score">Confidence {{ '%.1f'|format(score) }}%</span>
+  </div>
+
+  <p class="meta">Model: {{ model_name }}</p>
+
+  <div class="form-actions">
+    <a class="btn btn-primary" href="{{ url_for('home') }}">Analyze another text</a>
+    <a class="btn btn-ghost" href="{{ url_for('analyze_page') }}">Go to CSV analysis</a>
+  </div>
+</section>
+{% endblock %}

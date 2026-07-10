@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}About — OpinionPulse{% endblock %}
+
+{% block content %}
+<section class="about-panel">
+  <p class="eyebrow">Project information</p>
+  <h1>About OpinionPulse</h1>
+  <p class="lede">
+    OpinionPulse is a web-based prototype for sentence-level polarity detection on
+    course review datasets, built to help students seeking open online courses.
+  </p>
+
+  <div class="about-grid">
+    <article>
+      <h2>Purpose</h2>
+      <p>
+        Manually summarizing large volumes of online course feedback is slow and error-prone.
+        OpinionPulse automates sentiment classification so students can spot overall tone
+        and recurring themes faster.
+      </p>
+    </article>
+    <article>
+      <h2>Core features</h2>
+      <ul>
+        <li><strong>Analyze Text</strong> — classify a single review sentence</li>
+        <li><strong>Analyze CSV</strong> — batch polarity detection for many reviews</li>
+        <li><strong>Word Cloud</strong> — visualize frequent terms</li>
+        <li><strong>Sentiment Distribution</strong> — Positive / Neutral / Negative chart</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Technology</h2>
+      <ul>
+        <li>Python &amp; Flask web application</li>
+        <li>BERT/RoBERTa sentiment model via Hugging Face Transformers</li>
+        <li>Pandas for CSV preprocessing</li>
+        <li>WordCloud &amp; Matplotlib for visualizations</li>
+      </ul>
+    </article>
+    <article>
+      <h2>Methodology</h2>
+      <p>
+        Developed with an incremental staged delivery model:
+        Requirements → Architecture Design → Data Preprocessing → Model Training →
+        Verification → Validation. Usability was evaluated with the System Usability Scale (SUS).
+      </p>
+    </article>
+  </div>
+
+  <div class="author-card">
+    <h2>Author</h2>
+    <p><strong>Muhammad Amzar 'Ayisy bin Mat Fauzi</strong></p>
+    <p>D20202096003 · Faculty of Computing and Meta-Technology</p>
+    <p>Universiti Pendidikan Sultan Idris (UPSI)</p>
+  </div>
+</section>
+{% endblock %}
