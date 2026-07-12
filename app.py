@@ -94,13 +94,14 @@ def build_wordcloud_b64(texts: list[str]) -> str | None:
     if not tokens:
         return None
     freq = Counter(tokens)
+    palette = ["#5B5C60", "#4D4E52", "#424347", "#696A6D", "#36373B"]
     wc = WordCloud(
         width=900,
         height=420,
         background_color="white",
-        colormap="Blues",
         max_words=80,
         prefer_horizontal=0.85,
+        color_func=lambda *args, **kwargs: palette[hash(args[0]) % len(palette)] if args else palette[0],
     ).generate_from_frequencies(freq)
     buf = io.BytesIO()
     wc.to_image().save(buf, format="PNG")
@@ -110,7 +111,7 @@ def build_wordcloud_b64(texts: list[str]) -> str | None:
 def build_distribution_chart_b64(counts: dict[str, int]) -> str:
     labels = ["Positive", "Neutral", "Negative"]
     values = [counts.get(l, 0) for l in labels]
-    colors = ["#3b82f6", "#f59e0b", "#22c55e"]
+    colors = ["#36373B", "#696A6D", "#4D4E52"]
 
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     bars = ax.bar(labels, values, color=colors, width=0.55, edgecolor="none")

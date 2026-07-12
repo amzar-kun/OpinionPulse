@@ -12,8 +12,11 @@
 <body>
   <header class="site-header">
     <a class="brand" href="{{ url_for('home') }}">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-text">OpinionPulse</span>
+      <img
+        class="brand-logo"
+        src="{{ url_for('static', filename='img/logo-removebg-preview.png') }}"
+        alt="Opinion Pulse"
+      />
     </a>
     <nav class="nav" aria-label="Main">
       <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
